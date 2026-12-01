@@ -1,0 +1,194 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}{% trans 'Your cart' %} — Primero el Perro{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>{% trans 'Your cart' %}</h2>
+            <span class="section-subtitle">
+                <span data-cart-count>{{ cart.count }}</span> {% trans 'Items' %} · <span data-cart-subtotal>{{ cart.subtotal|money:currency }}</span>
+            </span>
+        </div>
+        <a class="ver-mas" href="{% url 'shop:product_list' %}">{% trans 'Continue shopping' %}</a>
+    </div>
+
+    {% if cart.lines %}
+        <div class="cart-layout">
+            <div class="cart-list">
+                {% for item in cart.lines %}
+                    <article class="cart-item" data-reveal data-cart-item="{{ item.id }}">
+                        <a class="cart-item-image" href="{{ item.url }}">
+                            {% if item.image_url %}
+                                <img src="{{ item.image_url }}" alt="{{ item.local_name }}" loading="lazy">
+                            {% else %}
+                                <span class="producto-imagen-vacia" aria-hidden="true">
+                                    <i class="fa-solid fa-paw"></i>
+                                </span>
+                            {% endif %}
+                        </a>
+
+                        <div class="cart-item-info">
+                            <h3><a href="{{ item.url }}">{{ item.local_name }}</a></h3>
+                            {% if item.on_sale %}
+                                <span class="cart-item-price">
+                                    <span class="producto-precio-old">{{ item.original_price|money:currency }}</span>
+                                    {{ item.price|money:currency }} {% trans 'each' %}
+                                    <span class="cart-item-off">-{{ item.discount_percent }}%</span>
+                                </span>
+                            {% else %}
+                                <span class="cart-item-price">{{ item.price|money:currency }} {% trans 'each' %}</span>
+                            {% endif %}
+
+                            <div class="cart-item-actions">
+                                <form method="post" action="{% url 'shop:cart_update' item.id %}"
+                                      class="cart-qty-form" data-cart-auto>
+                                    {% csrf_token %}
+                                    <label class="sr-only" for="qty-{{ item.id }}">
+                                        {% blocktrans with name=item.local_name %}Quantity of {{ name }}{% endblocktrans %}
+                                    </label>
+                                    <input id="qty-{{ item.id }}" type="number" name="qty" value="{{ item.qty }}"
+                                           min="0" max="99" required>
+                                    <button type="submit" class="btn btn-outline btn-small">{% trans 'Update' %}</button>
+                                    <span class="cart-qty-status" data-cart-status aria-live="polite"
+                                          data-saved-text="{% trans 'Saved' %}"
+                                          data-error-text="{% trans 'Could not save' %}"></span>
+                                </form>
+
+                                <form method="post" action="{% url 'shop:cart_remove' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="cart-remove">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> {% trans 'Remove' %}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <strong class="cart-item-total" data-line-total>{{ item.line_total|money:currency }}</strong>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <aside class="cart-summary" aria-label="{% trans 'Cart summary' %}" data-reveal>
+                <h3>{% trans 'Summary' %}</h3>
+
+                <div class="cart-summary-row">
+                    <span>{% trans 'Items' %}</span>
+                    <span data-cart-items>{{ cart.count }}</span>
+                </div>
+                <div class="cart-summary-row cart-summary-savings" data-cart-savings-row {% if cart.savings <= 0 %}hidden{% endif %}>
+                    <span>{% trans 'Holiday savings' %}</span>
+                    <span data-cart-savings>-{{ cart.savings|money:currency }}</span>
+                </div>
+                <div class="cart-summary-row cart-summary-discount" data-coupon-row {% if not offer.coupon %}hidden{% endif %}>
+                    <span>{% trans 'Coupon' %} <small data-coupon-code-iface>{{ offer.coupon.code }}</small></span>
+                    <span data-coupon-amount-iface>-{{ offer.coupon_discount|money:currency }}</span>
+                </div>
+                <div class="cart-summary-row cart-summary-discount" data-points-row {% if not offer.points_used %}hidden{% endif %}>
+                    <span>{% trans 'Points' %} <small data-points-used-iface>({{ offer.points_used }})</small></span>
+                    <span data-points-amount-iface>-{{ offer.points_discount|money:currency }}</span>
+                </div>
+                <div class="cart-summary-row cart-summary-total">
+                    <span>{% trans 'Total' %}</span>
+                    <strong data-cart-total>{{ offer.total|money:currency }}</strong>
+                </div>
+
+                <a class="btn btn-primary btn-block" href="{% url 'shop:checkout' %}">
+                    {% trans 'Checkout' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <p class="cart-note">{% trans "We'll ask for your shipping details. Payment is confirmed afterwards." %}</p>
+
+                <form method="post" action="{% url 'shop:cart_clear' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cart-clear">{% trans 'Empty cart' %}</button>
+                </form>
+            </aside>
+        </div>
+
+        <section class="cart-perks" aria-labelledby="perks-title" data-reveal>
+            <div class="perks-head">
+                <h3 id="perks-title">{% trans 'Discounts and points' %}</h3>
+                <p>{% trans 'Apply them now; they are added to your order at checkout.' %}</p>
+            </div>
+
+            <div class="perks-grid">
+                <div class="perk-card">
+                    <h4>{% trans 'Coupon code' %}</h4>
+                    <form method="post" action="{% url 'shop:coupon_apply' %}" class="perk-controls">
+                        {% csrf_token %}
+                        <label class="sr-only" for="coupon-code">{% trans 'Coupon code' %}</label>
+                        <input id="coupon-code" name="code" placeholder="BIENVENIDO" required>
+                        <button type="submit" class="btn btn-outline btn-small">{% trans 'Apply' %}</button>
+                    </form>
+                    {% if offer.coupon %}
+                        <div class="perk-active">
+                            <span class="perk-tag">{{ offer.coupon.code }}</span>
+                            <span data-coupon-amount>-{{ offer.coupon_discount|money:currency }}</span>
+                            <form method="post" action="{% url 'shop:coupon_remove' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="perk-remove">{% trans 'Remove' %}</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                    {% if offer.coupon_error %}
+                        <p class="perk-error">{{ offer.coupon_error }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="perk-card">
+                    <h4>{% trans 'Your points' %}</h4>
+                    <p class="perk-tier">
+                        {% trans 'Tier' %}: <strong>{{ offer.tier.name }}</strong> ·
+                        <span data-available-points>{{ offer.available_points }}</span>
+                        {% trans 'available points' %}
+                    </p>
+                    <form method="post" action="{% url 'shop:loyalty_save' %}" class="perk-controls perk-controls-stack">
+                        {% csrf_token %}
+                        <label for="loyalty-email">{% trans 'Email' %}</label>
+                        <input id="loyalty-email" name="email" type="email"
+                               value="{{ offer.email }}" autocomplete="email"
+                               placeholder="tu@correo.com" required>
+                        <label for="loyalty-points">{% trans 'Points to use' %}</label>
+                        <input id="loyalty-points" name="points" type="number" min="0"
+                               max="{{ offer.max_points }}" value="{{ offer.points_used }}"
+                               data-points-input>
+                        <button type="submit" class="btn btn-outline btn-small">{% trans 'Save' %}</button>
+                    </form>
+                    {% if offer.points_used %}
+                        <div class="perk-active">
+                            <span class="perk-tag">{{ offer.points_used }} {% trans 'points' %}</span>
+                            <span data-points-amount>-{{ offer.points_discount|money:currency }}</span>
+                            <form method="post" action="{% url 'shop:loyalty_remove' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="perk-remove">{% trans 'Remove' %}</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                    <p class="perk-hint">{% trans '20 points = $1 USD off. You can cover up to 20% of your cart.' %}</p>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        <div class="cart-empty" data-reveal>
+            <span class="cart-empty-icon" aria-hidden="true">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </span>
+            <h3>{% trans 'Your cart is empty' %}</h3>
+            <p>{% trans 'Add products from the store to see them here.' %}</p>
+            <a class="btn btn-primary" href="{% url 'shop:product_list' %}">
+                {% trans 'Explore products' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'shop/js/cart.js' %}?v=20261127b" defer></script>
+{% endblock %}

@@ -1,0 +1,932 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Primero el Perro — accessories and toys to spoil your dog and your cat. Prices shown in your local currency."
+msgstr "Primero el Perro — accesorios y juguetes para consentir a tu perro y tu gato. Precios mostrados en tu moneda local."
+
+msgid "Accessories and toys to spoil your dog and your cat."
+msgstr "Accesorios y juguetes para consentir a tu perro y tu gato."
+
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+msgid "Welcome! We detected you're browsing from"
+msgstr "¡Bienvenido! Detectamos que estás navegando desde"
+
+msgid "Prices are shown in %(currency)s."
+msgstr "Los precios se muestran en %(currency)s."
+
+msgid "Prices in %(currency)s"
+msgstr "Precios en %(currency)s"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Welcome to Primero el Perro! Prices are shown in %(currency)s."
+msgstr "¡Bienvenido a Primero el Perro! Los precios se muestran en %(currency)s."
+
+msgid "Dismiss welcome message"
+msgstr "Cerrar mensaje de bienvenida"
+
+msgid "Primero el Perro — home"
+msgstr "Primero el Perro — inicio"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Dogs"
+msgstr "Perros"
+
+msgid "Cats"
+msgstr "Gatos"
+
+msgid "Sale"
+msgstr "Rebajas"
+
+msgid "Search products..."
+msgstr "Buscar productos..."
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Currency"
+msgstr "Moneda"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Cart"
+msgstr "Carrito"
+
+msgid "Accessories, toys and everything you need to make your best friend happy."
+msgstr "Accesorios, juguetes y todo lo que necesitas para hacer feliz a tu mejor amigo."
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "Footer links"
+msgstr "Enlaces del pie de página"
+
+msgid "Dog products"
+msgstr "Productos para perros"
+
+msgid "Cat products"
+msgstr "Productos para gatos"
+
+msgid "Holiday sale"
+msgstr "Rebajas navideñas"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Footer categories"
+msgstr "Categorías del pie de página"
+
+msgid "Featured"
+msgstr "Destacados"
+
+msgid "© 2026 Primero el Perro. All rights reserved."
+msgstr "© 2026 Primero el Perro. Todos los derechos reservados."
+
+msgid "Made with love for your pets"
+msgstr "Hecho con cariño para tus mascotas"
+
+msgid "Christmas"
+msgstr "Navidad"
+
+msgid "Add"
+msgstr "Agregar"
+
+msgid "to cart"
+msgstr "al carrito"
+
+msgid "No products available."
+msgstr "No hay productos disponibles."
+
+msgid "See more products"
+msgstr "Ver más productos"
+
+msgid "Shop by category"
+msgstr "Compra por categoría"
+
+msgid "Find just what your pet needs"
+msgstr "Encuentra justo lo que tu mascota necesita"
+
+msgid "Shop products"
+msgstr "Ver productos"
+
+msgid "Search: %(query)s"
+msgstr "Búsqueda: %(query)s"
+
+msgid "Results for “%(query)s”"
+msgstr "Resultados para “%(query)s”"
+
+msgid "Products found: %(found)s"
+msgstr "Productos encontrados: %(found)s"
+
+msgid "We couldn't find any products with that name. Try another search."
+msgstr "No encontramos productos con ese nombre. Prueba otra búsqueda."
+
+msgid "Pet supplies"
+msgstr "Artículos para mascotas"
+
+msgid "Everything for your best friend"
+msgstr "Todo para tu mejor amigo"
+
+msgid "Find accessories, toys and little extras to spoil, care for and make your pet happy."
+msgstr "Encuentra accesorios, juguetes y detalles para consentir, cuidar y hacer feliz a tu mascota."
+
+msgid "Shop dogs"
+msgstr "Comprar para perros"
+
+msgid "Shop cats"
+msgstr "Comprar para gatos"
+
+msgid "Primero el Perro pet products"
+msgstr "Productos para mascotas de Primero el Perro"
+
+msgid "No featured products yet."
+msgstr "Aún no hay productos destacados."
+
+msgid "Featured products"
+msgstr "Productos destacados"
+
+msgid "Store favorites"
+msgstr "Favoritos de la tienda"
+
+msgid "See all"
+msgstr "Ver todo"
+
+msgid "Limited time only"
+msgstr "Solo por tiempo limitado"
+
+msgid "Up to"
+msgstr "Hasta"
+
+msgid "on holiday gifts"
+msgstr "en regalos navideños"
+
+msgid "for %(price)s"
+msgstr "por %(price)s"
+
+msgid "was %(old)s"
+msgstr "antes %(old)s"
+
+msgid "Grab seasonal prices before they're gone."
+msgstr "Aprovecha los precios de temporada antes de que se acaben."
+
+msgid "Holiday gifts at special prices"
+msgstr "Regalos navideños a precios especiales"
+
+msgid "Discover this season's discounted products at Primero el Perro."
+msgstr "Descubre los productos con descuento de esta temporada en Primero el Perro."
+
+msgid "See all sale items"
+msgstr "Ver todas las rebajas"
+
+msgid "View featured deal"
+msgstr "Ver oferta destacada"
+
+msgid "%(name)s on sale"
+msgstr "%(name)s en rebaja"
+
+msgid "No products on sale yet. Surprises are coming soon!"
+msgstr "Aún no hay productos en rebaja. ¡Pronto habrá sorpresas!"
+
+msgid "Seasonal gift prices, available for a limited time"
+msgstr "Precios de regalos de temporada, disponibles por tiempo limitado"
+
+msgid "No dog products yet."
+msgstr "Aún no hay productos para perros."
+
+msgid "For dogs"
+msgstr "Para perros"
+
+msgid "Everything for walks, playtime and rest"
+msgstr "Todo para paseos, juego y descanso"
+
+msgid "No cat products yet."
+msgstr "Aún no hay productos para gatos."
+
+msgid "For cats"
+msgstr "Para gatos"
+
+msgid "Fun and wellness for your feline"
+msgstr "Diversión y bienestar para tu felino"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Explore our selection of products for your best friends."
+msgstr "Explora nuestra selección de productos para tus mejores amigos."
+
+msgid "Back to home"
+msgstr "Volver al inicio"
+
+msgid "No products available in this category."
+msgstr "No hay productos disponibles en esta categoría."
+
+msgid "Products available: %(available)s"
+msgstr "Productos disponibles: %(available)s"
+
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+msgid "Product photos"
+msgstr "Fotos del producto"
+
+msgid "View main photo"
+msgstr "Ver foto principal"
+
+msgid "View photo %(number)s"
+msgstr "Ver foto %(number)s"
+
+msgid "Quantity"
+msgstr "Cantidad"
+
+msgid "Add to cart"
+msgstr "Agregar al carrito"
+
+msgid "View category"
+msgstr "Ver categoría"
+
+msgid "Go to cart"
+msgstr "Ir al carrito"
+
+msgid "You may also like"
+msgstr "También te puede gustar"
+
+msgid "More from %(name)s"
+msgstr "Más de %(name)s"
+
+msgid "Your cart"
+msgstr "Tu carrito"
+
+msgid "Items"
+msgstr "Artículos"
+
+msgid "Continue shopping"
+msgstr "Seguir comprando"
+
+msgid "each"
+msgstr "cada uno"
+
+msgid "Quantity of %(name)s"
+msgstr "Cantidad de %(name)s"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Cart summary"
+msgstr "Resumen del carrito"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Holiday savings"
+msgstr "Ahorro navideño"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Checkout"
+msgstr "Finalizar compra"
+
+msgid "We'll ask for your shipping details. Payment is confirmed afterwards."
+msgstr "Te pediremos tus datos de envío. El pago se confirma después."
+
+msgid "Empty cart"
+msgstr "Vaciar carrito"
+
+msgid "Your cart is empty"
+msgstr "Tu carrito está vacío"
+
+msgid "Add products from the store to see them here."
+msgstr "Agrega productos de la tienda para verlos aquí."
+
+msgid "Explore products"
+msgstr "Explorar productos"
+
+msgid "Just your shipping details left"
+msgstr "Solo faltan tus datos de envío"
+
+msgid "Back to cart"
+msgstr "Volver al carrito"
+
+msgid "Place order"
+msgstr "Realizar pedido"
+
+msgid "Placing the order creates it. Payment is confirmed later by email."
+msgstr "Al realizar el pedido se crea. El pago se confirma después por correo."
+
+msgid "Order summary"
+msgstr "Resumen del pedido"
+
+msgid "Your order"
+msgstr "Tu pedido"
+
+msgid "Order #%(id)s"
+msgstr "Pedido #%(id)s"
+
+msgid "Order confirmed!"
+msgstr "¡Pedido confirmado!"
+
+msgid "Your order number is"
+msgstr "Tu número de pedido es"
+
+msgid "We'll email you to confirm payment and delivery."
+msgstr "Te enviaremos un correo para confirmar el pago y la entrega."
+
+msgid "Save this page or take a screenshot: it's your receipt."
+msgstr "Guarda esta página o toma una captura: es tu recibo."
+
+msgid "Current status:"
+msgstr "Estado actual:"
+
+msgid "Shipping details"
+msgstr "Datos de envío"
+
+msgid "Notes:"
+msgstr "Notas:"
+
+msgid "Holiday season"
+msgstr "Temporada navideña"
+
+msgid "Gifts for your best friends at special seasonal prices. Grab them before they’re gone."
+msgstr "Regalos para tus mejores amigos a precios especiales de temporada. Aprovéchalos antes de que se acaben."
+
+msgid "Shop the sale"
+msgstr "Ver rebajas"
+
+msgid "Sale products"
+msgstr "Productos en rebaja"
+
+msgid "Discounted products: %(discounted)s"
+msgstr "Productos con descuento: %(discounted)s"
+
+msgid "“%(name)s” was added to your cart."
+msgstr "“%(name)s” se agregó a tu carrito."
+
+msgid "Item removed from your cart."
+msgstr "Artículo eliminado de tu carrito."
+
+msgid "Your cart is now empty."
+msgstr "Tu carrito quedó vacío."
+
+msgid "Order #%(id)s confirmed! Please save this page."
+msgstr "¡Pedido #%(id)s confirmado! Guarda esta página."
+
+msgid "Spanish name"
+msgstr "Nombre en español"
+
+msgid "category"
+msgstr "categoría"
+
+msgid "categories"
+msgstr "categorías"
+
+msgid "Spanish description"
+msgstr "Descripción en español"
+
+msgid "sale price"
+msgstr "precio de rebaja"
+
+msgid "supplier"
+msgstr "proveedor"
+
+msgid "supplier SKU"
+msgstr "SKU del proveedor"
+
+msgid "supplier image URL"
+msgstr "URL de la imagen del proveedor"
+
+msgid "cost (USD)"
+msgstr "costo (USD)"
+
+msgid "estimated shipping (USD)"
+msgstr "envío estimado (USD)"
+
+msgid "Estimated shipping from CJ, included in the final price."
+msgstr "Envío estimado de CJ, incluido en el precio final."
+
+msgid "image"
+msgstr "imagen"
+
+msgid "source URL"
+msgstr "URL de origen"
+
+msgid "position"
+msgstr "posición"
+
+msgid "product image"
+msgstr "imagen del producto"
+
+msgid "product images"
+msgstr "imágenes del producto"
+
+msgid "Awaiting payment"
+msgstr "Esperando pago"
+
+msgid "Confirmed"
+msgstr "Confirmado"
+
+msgid "Shipped"
+msgstr "Enviado"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "first name"
+msgstr "nombre"
+
+msgid "last name"
+msgstr "apellido"
+
+msgid "email"
+msgstr "correo electrónico"
+
+msgid "phone"
+msgstr "teléfono"
+
+msgid "address"
+msgstr "dirección"
+
+msgid "address line 2"
+msgstr "dirección (línea 2)"
+
+msgid "city"
+msgstr "ciudad"
+
+msgid "state"
+msgstr "estado"
+
+msgid "postal code"
+msgstr "código postal"
+
+msgid "country"
+msgstr "país"
+
+msgid "notes"
+msgstr "notas"
+
+msgid "Supplier (dropshipping)"
+msgstr "Proveedor (dropshipping)"
+
+msgid "Line total"
+msgstr "Total de la línea"
+
+msgid "Order"
+msgstr "Pedido"
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Shipping"
+msgstr "Envío"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Mark as confirmed"
+msgstr "Marcar como confirmado"
+
+msgid "Mark as shipped"
+msgstr "Marcar como enviado"
+
+msgid "Mark as cancelled"
+msgstr "Marcar como cancelado"
+
+msgid "Why shop with us"
+msgstr "Por qué comprar con nosotros"
+
+msgid "Estimated shipping"
+msgstr "Envío estimado"
+
+msgid "Included in the final price, from %(price)s"
+msgstr "Incluido en el precio final, desde %(price)s"
+
+msgid "Included in the final price"
+msgstr "Incluido en el precio final"
+
+msgid "Real supplier photos"
+msgstr "Fotos reales del proveedor"
+
+msgid "Every product shows its real photos and SKU."
+msgstr "Cada producto muestra sus fotos y SKU reales."
+
+msgid "Confirmation by email"
+msgstr "Confirmación por correo"
+
+msgid "We email you as soon as your payment is confirmed."
+msgstr "Te escribimos por correo en cuanto se confirme tu pago."
+
+msgid "Added"
+msgstr "Añadido"
+
+msgid "Checkout progress"
+msgstr "Progreso de la compra"
+
+msgid "Your details"
+msgstr "Tus datos"
+
+msgid "Confirmation"
+msgstr "Confirmación"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Delivery address"
+msgstr "Dirección de entrega"
+
+msgid "Notes"
+msgstr "Notas"
+
+msgid "Your details are used only to prepare and ship your order."
+msgstr "Tus datos se usan solo para preparar y enviar tu pedido."
+
+msgid "Order number"
+msgstr "Número de pedido"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Print receipt"
+msgstr "Imprimir recibo"
+
+msgid "Your order #%(id)s at Primero el Perro"
+msgstr "Tu pedido #%(id)s en Primero el Perro"
+
+msgid "Update on your order #%(id)s"
+msgstr "Actualización de tu pedido #%(id)s"
+
+msgid "Hello"
+msgstr "Hola"
+
+msgid "Thank you for your order #%(order_id)s at Primero el Perro."
+msgstr "Gracias por tu pedido #%(order_id)s en Primero el Perro."
+
+msgid "We received it and will email you as soon as your payment is confirmed."
+msgstr "Lo recibimos y te escribiremos por correo en cuanto se confirme tu pago."
+
+msgid "Your items"
+msgstr "Tus artículos"
+
+msgid "View your order"
+msgstr "Ver tu pedido"
+
+msgid "Questions? Just reply to this email."
+msgstr "¿Tienes preguntas? Responde a este correo."
+
+msgid "Primero el Perro"
+msgstr "Primero el Perro"
+
+msgid "The status of your order #%(order_id)s is now: %(status)s."
+msgstr "El estado de tu pedido #%(order_id)s ahora es: %(status)s."
+
+msgid "Your payment has been confirmed. Thank you!"
+msgstr "¡Tu pago ha sido confirmado. Gracias!"
+
+msgid "Your order has been shipped."
+msgstr "Tu pedido ha sido enviado."
+
+msgid "Your order was cancelled. If you have any questions, just reply to this email."
+msgstr "Tu pedido fue cancelado. Si tienes preguntas, responde a este correo."
+
+msgid "Order total"
+msgstr "Total del pedido"
+
+msgid "%(count)s orders updated; customers were notified by email."
+msgstr "%(count)s pedidos actualizados; se avisó a los clientes por correo."
+
+msgid "Resend receipt"
+msgstr "Reenviar recibo"
+
+msgid "Receipt resent to %(count)s customers."
+msgstr "Recibo reenviado a %(count)s clientes."
+
+msgid "Online payments are not available right now."
+msgstr "Los pagos en línea no están disponibles en este momento."
+
+msgid "Could not start the payment. Please try again."
+msgstr "No se pudo iniciar el pago. Inténtalo de nuevo."
+
+msgid "Invalid request."
+msgstr "Solicitud no válida."
+
+msgid "Payment could not be verified."
+msgstr "No se pudo verificar el pago."
+
+msgid "Payment not completed yet."
+msgstr "El pago aún no se ha completado."
+
+msgid "Webhook is not configured."
+msgstr "El webhook no está configurado."
+
+msgid "Invalid webhook signature."
+msgstr "Firma de webhook no válida."
+
+msgid "Continue to payment"
+msgstr "Continuar al pago"
+
+msgid "Confirm manually instead"
+msgstr "Confirmar manualmente en su lugar"
+
+msgid "Card details go directly to Stripe. We never see them."
+msgstr "Los datos de la tarjeta van directamente a Stripe. Nosotros nunca los vemos."
+
+msgid "Secure payment"
+msgstr "Pago seguro"
+
+msgid "Pay now"
+msgstr "Pagar ahora"
+
+msgid "Processing payment…"
+msgstr "Procesando pago…"
+
+msgid "stripe payment intent"
+msgstr "intent de pago de Stripe"
+
+msgid "paid at"
+msgstr "pagado el"
+
+msgid "Saved"
+msgstr "Guardado"
+
+msgid "Could not save"
+msgstr "No se pudo guardar"
+
+# --- Coupons and loyalty ---
+msgid "code"
+msgstr "código"
+
+msgid "description"
+msgstr "descripción"
+
+msgid "percent discount"
+msgstr "descuento porcentual"
+
+msgid "Use either a percentage or a fixed USD amount, not both."
+msgstr "Usa un porcentaje o un monto fijo en USD, no ambos."
+
+msgid "fixed discount (USD)"
+msgstr "descuento fijo (USD)"
+
+msgid "minimum subtotal (USD)"
+msgstr "subtotal mínimo (USD)"
+
+msgid "maximum uses"
+msgstr "usos máximos"
+
+msgid "0 means unlimited."
+msgstr "0 significa ilimitados."
+
+msgid "uses"
+msgstr "usos"
+
+msgid "active"
+msgstr "activo"
+
+msgid "valid until"
+msgstr "válido hasta"
+
+msgid "coupon"
+msgstr "cupón"
+
+msgid "coupons"
+msgstr "cupones"
+
+msgid "This coupon is not active."
+msgstr "Este cupón no está activo."
+
+msgid "This coupon has expired."
+msgstr "Este cupón ha caducado."
+
+msgid "This coupon has reached its usage limit."
+msgstr "Este cupón alcanzó su límite de usos."
+
+msgid "This coupon requires a minimum purchase of %s."
+msgstr "Este cupón requiere una compra mínima de %s."
+
+msgid "This coupon code is not valid."
+msgstr "Este código de cupón no es válido."
+
+msgid "Enter a coupon code."
+msgstr "Escribe un código de cupón."
+
+msgid "Coupon %(code)s applied."
+msgstr "Cupón %(code)s aplicado."
+
+msgid "Coupon removed."
+msgstr "Cupón eliminado."
+
+msgid "loyalty account"
+msgstr "cuenta de lealtad"
+
+msgid "loyalty accounts"
+msgstr "cuentas de lealtad"
+
+msgid "points"
+msgstr "puntos"
+
+msgid "lifetime points"
+msgstr "puntos acumulados"
+
+msgid "coupon code"
+msgstr "código de cupón"
+
+msgid "discount (USD)"
+msgstr "descuento (USD)"
+
+msgid "Discount"
+msgstr "Descuento"
+
+msgid "points redeemed"
+msgstr "puntos canjeados"
+
+msgid "points earned"
+msgstr "puntos ganados"
+
+msgid "Gold"
+msgstr "Oro"
+
+msgid "Silver"
+msgstr "Plata"
+
+msgid "Bronze"
+msgstr "Bronce"
+
+msgid "Enter a valid email to see your points."
+msgstr "Escribe un correo válido para ver tus puntos."
+
+msgid "No points yet for this email."
+msgstr "Aún no hay puntos para este correo."
+
+msgid "You have %(points)s points available."
+msgstr "Tienes %(points)s puntos disponibles."
+
+msgid "Points removed."
+msgstr "Puntos eliminados."
+
+msgid "%(points)s points will be used on this order."
+msgstr "Se usarán %(points)s puntos en este pedido."
+
+msgid "You cannot use more than %(points)s points on this order."
+msgstr "No puedes usar más de %(points)s puntos en este pedido."
+
+msgid "Discounts and points"
+msgstr "Descuentos y puntos"
+
+msgid "Apply them now; they are added to your order at checkout."
+msgstr "Aplícalos ahora; se agregarán a tu pedido al finalizar la compra."
+
+msgid "Coupon code"
+msgstr "Código de cupón"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Your points"
+msgstr "Tus puntos"
+
+msgid "Tier"
+msgstr "Nivel"
+
+msgid "available points"
+msgstr "puntos disponibles"
+
+msgid "Points to use"
+msgstr "Puntos a usar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "20 points = $1 USD off. You can cover up to 20% of your cart."
+msgstr "20 puntos = $1 USD de descuento. Puedes cubrir hasta 20% de tu carrito."
+
+msgid "Coupon"
+msgstr "Cupón"
+
+msgid "Points"
+msgstr "Puntos"
+
+msgid "Points used"
+msgstr "Puntos usados"
+
+msgid "You earned %(points)s points with this order."
+msgstr "Ganaste %(points)s puntos con este pedido."
+
+# --- CJ operations ---
+msgid "supplier variant SKU"
+msgstr "SKU de variante del proveedor"
+
+msgid "supplier variant ID"
+msgstr "ID de variante del proveedor"
+
+msgid "supplier stock"
+msgstr "inventario del proveedor"
+
+msgid "stock checked at"
+msgstr "inventario verificado el"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Sent to supplier"
+msgstr "Enviado al proveedor"
+
+msgid "Delivered"
+msgstr "Entregado"
+
+msgid "Cancelled by supplier"
+msgstr "Cancelado por el proveedor"
+
+msgid "CJ order ID"
+msgstr "ID de pedido en CJ"
+
+msgid "CJ status"
+msgstr "estado en CJ"
+
+msgid "tracking number"
+msgstr "número de rastreo"
+
+msgid "tracking status"
+msgstr "estado de rastreo"
+
+msgid "tracking URL"
+msgstr "URL de rastreo"
+
+msgid "carrier"
+msgstr "transportista"
+
+msgid "supplier cost (USD)"
+msgstr "costo del proveedor (USD)"
+
+msgid "error"
+msgstr "error"
+
+msgid "submitted at"
+msgstr "enviado el"
+
+msgid "supplier order"
+msgstr "pedido al proveedor"
+
+msgid "supplier orders"
+msgstr "pedidos al proveedor"
+
+msgid "Sync stock from CJ"
+msgstr "Sincronizar inventario desde CJ"
+
+msgid "CJ is not configured."
+msgstr "CJ no está configurado."
+
+msgid "%(updated)s products updated; %(disabled)s are out of stock."
+msgstr "%(updated)s productos actualizados; %(disabled)s sin inventario."
+
+msgid "Sync tracking from CJ"
+msgstr "Sincronizar rastreo desde CJ"
+
+msgid "%(count)s supplier orders updated."
+msgstr "%(count)s pedidos al proveedor actualizados."
+
+msgid "CJ order"
+msgstr "pedido en CJ"
+
+msgid "Send to CJ"
+msgstr "Enviar a CJ"
+
+msgid "%(sent)s orders sent to CJ; %(failed)s failed."
+msgstr "%(sent)s pedidos enviados a CJ; %(failed)s fallidos."
+
+msgid "Tracking number"
+msgstr "Número de rastreo"
+
+msgid "Carrier"
+msgstr "Transportista"
+
+msgid "Tracking status"
+msgstr "Estado de rastreo"
+
+msgid "Track your package"
+msgstr "Rastrea tu paquete"
+
+# --- Pay later ---
+msgid "Complete your payment"
+msgstr "Completa tu pago"
+
+msgid "Back to order"
+msgstr "Volver al pedido"
+
+msgid "This order has already been paid or confirmed."
+msgstr "Este pedido ya fue pagado o confirmado."

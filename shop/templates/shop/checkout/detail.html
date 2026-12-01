@@ -1,0 +1,127 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}
+    {% blocktrans with id=order.pk %}Order #{{ id }}{% endblocktrans %} — Primero el Perro
+{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    {% include "shop/includes/checkout_steps.html" with current=3 %}
+
+    <div class="order-confirm order-receipt" role="status" data-reveal>
+        <span class="order-check" aria-hidden="true">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <h2>{% trans 'Order confirmed!' %}</h2>
+        <p>
+            {% trans 'Your order number is' %} <strong>#{{ order.id|stringformat:"05d" }}</strong>.
+            {% trans "We'll email you to confirm payment and delivery." %}
+        </p>
+
+        <dl class="receipt-meta">
+            <div>
+                <dt>{% trans 'Order number' %}</dt>
+                <dd>#{{ order.id|stringformat:"05d" }}</dd>
+            </div>
+            <div>
+                <dt>{% trans 'Date' %}</dt>
+                <dd>{{ order.created|date:"d/m/Y" }}</dd>
+            </div>
+            <div>
+                <dt>{% trans 'Status' %}</dt>
+                <dd><span class="status-pill">{{ order.get_status_display }}</span></dd>
+            </div>
+        </dl>
+
+        <p class="order-note">
+            {% trans "Save this page or take a screenshot: it's your receipt." %}
+        </p>
+    </div>
+
+    <div class="order-layout">
+        <article class="order-card" data-reveal>
+            <h3>{% trans 'Items' %}</h3>
+            <ul class="checkout-items">
+                {% for item in order.items.all %}
+                    <li>
+                        <span>{{ item.qty }} × {{ item.local_name }}</span>
+                        <strong>{{ item.line_total|money:order.currency }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if order.coupon_code %}
+                <div class="cart-summary-row cart-summary-discount">
+                    <span>{% trans 'Coupon' %} {{ order.coupon_code }}</span>
+                    <span></span>
+                </div>
+            {% endif %}
+            {% if order.points_redeemed %}
+                <p class="order-points">{% trans 'Points used' %}: {{ order.points_redeemed }}</p>
+            {% endif %}
+            {% if order.discount %}
+                <div class="cart-summary-row cart-summary-discount">
+                    <span>{% trans 'Discount' %}</span>
+                    <strong>-{{ order.discount|money:order.currency }}</strong>
+                </div>
+            {% endif %}
+            <div class="cart-summary-row cart-summary-total">
+                <span>{% trans 'Total' %}</span>
+                <strong>{{ order.total|money:order.currency }}</strong>
+            </div>
+            {% if order.points_earned %}
+                <p class="order-points">
+                    {% blocktrans with points=order.points_earned %}You earned {{ points }} points with this order.{% endblocktrans %}
+                </p>
+            {% endif %}
+        </article>
+
+        <aside class="order-card" data-reveal>
+            <h3>{% trans 'Shipping details' %}</h3>
+            <p class="order-address">
+                {{ order.first_name }} {{ order.last_name }}<br>
+                {{ order.address }}{% if order.address2 %}<br>{{ order.address2 }}{% endif %}<br>
+                {{ order.city }}{% if order.state %}, {{ order.state }}{% endif %}<br>
+                {{ order.postal_code }}, {{ order.country }}
+            </p>
+            <p class="order-address">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ order.email }}
+                {% if order.phone %}<br><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ order.phone }}{% endif %}
+            </p>
+            {% if order.notes %}
+                <p class="order-address"><strong>{% trans 'Notes:' %}</strong> {{ order.notes }}</p>
+            {% endif %}
+            {% if supplier_order.tracking_number %}
+                <div class="order-tracking">
+                    <strong>{% trans 'Tracking number' %}</strong>
+                    <span>{{ supplier_order.tracking_number }}</span>
+                    {% if supplier_order.logistic_name %}
+                        <span>{{ supplier_order.logistic_name }}</span>
+                    {% endif %}
+                    {% if supplier_order.tracking_status %}
+                        <span>{{ supplier_order.tracking_status }}</span>
+                    {% endif %}
+                    {% if supplier_order.tracking_url %}
+                        <a href="{{ supplier_order.tracking_url }}" target="_blank" rel="noopener noreferrer">
+                            {% trans 'Track your package' %} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </aside>
+    </div>
+
+    <div class="order-actions">
+        <a class="btn btn-primary" href="{% url 'shop:product_list' %}">
+            {% trans 'Continue shopping' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="btn btn-outline" data-print>
+            <i class="fa-solid fa-print" aria-hidden="true"></i> {% trans 'Print receipt' %}
+        </button>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+# Render Blueprint: Python/Django + Postgres.
+# Crea el servicio desde este archivo: Dashboard > New > Blueprint.
+databases:
+  - name: primeroelperro-db
+    plan: free
+    databaseName: primeroelperro
+    user: primeroelperro
+    ipAllowList: []
+
+services:
+  - type: web
+    name: primeroelperro
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: ./build.sh
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn primeroelperro.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2}
+    initialDeployHook: ./seed_catalog.sh
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: primeroelperro-db
+          property: connectionString
+      - key: DB_SSL_REQUIRE
+        value: 1
+      - key: DJANGO_DEBUG
+        value: 0
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 2
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://primeroelperro.onrender.com
+      - key: SITE_URL
+        value: https://primeroelperro.onrender.com
+      - key: SECURE_PROXY_SSL_HEADER
+        value: 1
+      - key: SECURE_SSL_REDIRECT
+        value: 1
+      - key: SECURE_HSTS_SECONDS
+        value: 31536000
+
+      # Gmail SMTP: Render pedirá estos valores al crear el Blueprint.
+      # Si EMAIL_HOST queda vacío, Django usa consola y no envía correos.
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        value: 587
+      - key: EMAIL_USE_TLS
+        value: 1
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+
+      # Opcionales. Sin Stripe el checkout es manual y el correo no trae botón de pago.
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CJ_API_KEY
+        sync: false
+      - key: CJ_ACCESS_TOKEN
+        sync: false
+      - key: CJ_SANDBOX
+        value: 1

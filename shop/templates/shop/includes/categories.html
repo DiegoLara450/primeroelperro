@@ -1,0 +1,44 @@
+{% load i18n %}
+
+<section class="categorias" aria-labelledby="categories-title">
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2 id="categories-title">{% trans 'Shop by category' %}</h2>
+                <span class="section-subtitle">{% trans 'Find just what your pet needs' %}</span>
+            </div>
+        </div>
+
+        <div class="categoria-grid">
+            <a href="{% url 'shop:product_list_by_category' 'perros' %}" class="categoria-card" data-reveal>
+                <span class="categoria-icono perros-icono" aria-hidden="true">
+                    <i class="fa-solid fa-dog"></i>
+                </span>
+                <div class="categoria-info">
+                    <h3>{% trans 'Dogs' %}</h3>
+                    <span>{% trans 'Shop products' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+            </a>
+
+            <a href="{% url 'shop:product_list_by_category' 'gatos' %}" class="categoria-card" data-reveal>
+                <span class="categoria-icono gatos-icono" aria-hidden="true">
+                    <i class="fa-solid fa-cat"></i>
+                </span>
+                <div class="categoria-info">
+                    <h3>{% trans 'Cats' %}</h3>
+                    <span>{% trans 'Shop products' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+            </a>
+
+            <a href="{% url 'shop:product_list_by_category' 'destacados' %}" class="categoria-card" data-reveal>
+                <span class="categoria-icono accesorios-icono" aria-hidden="true">
+                    <i class="fa-solid fa-paw"></i>
+                </span>
+                <div class="categoria-info">
+                    <h3>{% trans 'Featured' %}</h3>
+                    <span>{% trans 'Shop products' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

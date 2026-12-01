@@ -1,0 +1,239 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}
+    {% if query %}
+        {% blocktrans %}Search: {{ query }}{% endblocktrans %}
+    {% elif category %}
+        {{ category.local_name }}
+    {% else %}
+        Primero el Perro
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% if query %}
+
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>{% blocktrans %}Results for “{{ query }}”{% endblocktrans %}</h2>
+                <span class="section-subtitle">
+                    {% blocktrans with found=products|length %}Products found: {{ found }}{% endblocktrans %}
+                </span>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+                {% include "shop/includes/product_card.html" with product=product %}
+            {% empty %}
+                <p class="empty-state">{% trans "We couldn't find any products with that name. Try another search." %}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+{% elif not category %}
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content" data-reveal>
+                <span class="hero-eyebrow">{% trans 'Pet supplies' %}</span>
+                <h1>{% trans 'Everything for your best friend' %}</h1>
+                <p>{% trans 'Find accessories, toys and little extras to spoil, care for and make your pet happy.' %}</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="{% url 'shop:product_list_by_category' 'perros' %}">
+                        {% trans 'Shop dogs' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-ghost" href="{% url 'shop:product_list_by_category' 'gatos' %}">
+                        {% trans 'Shop cats' %}
+                    </a>
+                </div>
+            </div>
+            <div class="hero-media" data-reveal>
+                <img src="{% static 'shop/img/img_principal.png' %}" alt="{% trans 'Primero el Perro pet products' %}">
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip" aria-label="{% trans 'Why shop with us' %}">
+        <div class="trust-grid">
+            <div class="trust-item" data-reveal>
+                <span class="trust-icon" aria-hidden="true"><i class="fa-solid fa-truck"></i></span>
+                <div class="trust-copy">
+                    <strong>{% trans 'Estimated shipping' %}</strong>
+                    <span>
+                        {% if shipping_from %}
+                            {% blocktrans with price=shipping_from|money:currency %}Included in the final price, from {{ price }}{% endblocktrans %}
+                        {% else %}
+                            {% trans 'Included in the final price' %}
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            <div class="trust-item" data-reveal>
+                <span class="trust-icon" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>
+                <div class="trust-copy">
+                    <strong>{% trans 'Real supplier photos' %}</strong>
+                    <span>{% trans 'Every product shows its real photos and SKU.' %}</span>
+                </div>
+            </div>
+            <div class="trust-item" data-reveal>
+                <span class="trust-icon" aria-hidden="true"><i class="fa-solid fa-envelope-circle-check"></i></span>
+                <div class="trust-copy">
+                    <strong>{% trans 'Confirmation by email' %}</strong>
+                    <span>{% trans 'We email you as soon as your payment is confirmed.' %}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="hero-divider">
+
+    {% trans 'No featured products yet.' as no_featured %}
+    <section class="section section--compact">
+        <div class="section-head">
+            <div>
+                <h2>{% trans 'Featured products' %}</h2>
+                <span class="section-subtitle">{% trans 'Store favorites' %}</span>
+            </div>
+            <a class="ver-mas" href="{% url 'shop:product_list_by_category' 'destacados' %}">{% trans 'See all' %}</a>
+        </div>
+        {% include "shop/includes/product_grid_more.html" with products=destacados empty_text=no_featured %}
+    </section>
+
+    <section class="promo-banner" aria-labelledby="promo-banner-title">
+        <div class="promo-banner-inner">
+            <div class="promo-banner-copy" data-reveal>
+                <span class="promo-banner-eyebrow">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i> {% trans 'Limited time only' %}
+                </span>
+                {% if rebaja_destacada %}
+                    <h2 id="promo-banner-title">
+                        {% trans 'Up to' %} <span class="promo-banner-off">-{{ rebaja_destacada.discount_percent }}%</span><br>
+                        {% trans 'on holiday gifts' %}
+                    </h2>
+                    <p>
+                        <strong>{{ rebaja_destacada.local_name }}</strong>
+                        {% blocktrans with price=rebaja_destacada.effective_price|money:currency %}for {{ price }}{% endblocktrans %}
+                        ({% blocktrans with old=rebaja_destacada.price|money:currency %}was {{ old }}{% endblocktrans %}).
+                        {% trans "Grab seasonal prices before they're gone." %}
+                    </p>
+                {% else %}
+                    <h2 id="promo-banner-title">{% trans 'Holiday gifts at special prices' %}</h2>
+                    <p>{% trans "Discover this season's discounted products at Primero el Perro." %}</p>
+                {% endif %}
+                <div class="promo-banner-actions">
+                    <a class="btn btn-primary" href="{% url 'shop:sale_list' %}">
+                        {% trans 'See all sale items' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    {% if rebaja_destacada %}
+                        <a class="promo-banner-link" href="{{ rebaja_destacada.get_absolute_url }}">
+                            {% trans 'View featured deal' %}
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="promo-banner-media" data-reveal>
+                {% if rebaja_destacada and rebaja_destacada.photo_url %}
+                    <img src="{{ rebaja_destacada.photo_url }}" alt="{% blocktrans with name=rebaja_destacada.local_name %}{{ name }} on sale{% endblocktrans %}" loading="lazy">
+                {% else %}
+                    <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                {% endif %}
+                <span class="promo-banner-stamp" aria-hidden="true">{% trans 'Christmas' %}</span>
+            </div>
+        </div>
+    </section>
+
+    {% trans 'No products on sale yet. Surprises are coming soon!' as no_sale %}
+    <section class="rebajas-strip" aria-labelledby="sale-home-title">
+        <div class="section">
+            <div class="section-head">
+                <div>
+                    <h2 id="sale-home-title">
+                        <i class="fa-solid fa-gift" aria-hidden="true"></i> {% trans 'Holiday sale' %}
+                    </h2>
+                    <span class="section-subtitle">
+                        {% trans 'Seasonal gift prices, available for a limited time' %}
+                    </span>
+                </div>
+                <a class="ver-mas" href="{% url 'shop:sale_list' %}">{% trans 'See all sale items' %}</a>
+            </div>
+            {% include "shop/includes/product_grid_more.html" with products=rebajas empty_text=no_sale %}
+        </div>
+    </section>
+
+    {% trans 'No dog products yet.' as no_dogs %}
+    <section class="section section--compact">
+        <div class="section-head">
+            <div>
+                <h2>{% trans 'For dogs' %}</h2>
+                <span class="section-subtitle">{% trans 'Everything for walks, playtime and rest' %}</span>
+            </div>
+            <a class="ver-mas" href="{% url 'shop:product_list_by_category' 'perros' %}">{% trans 'See all' %}</a>
+        </div>
+        {% include "shop/includes/product_grid_more.html" with products=perros empty_text=no_dogs %}
+    </section>
+
+    {% trans 'No cat products yet.' as no_cats %}
+    <section class="section section--compact">
+        <div class="section-head">
+            <div>
+                <h2>{% trans 'For cats' %}</h2>
+                <span class="section-subtitle">{% trans 'Fun and wellness for your feline' %}</span>
+            </div>
+            <a class="ver-mas" href="{% url 'shop:product_list_by_category' 'gatos' %}">{% trans 'See all' %}</a>
+        </div>
+        {% include "shop/includes/product_grid_more.html" with products=gatos empty_text=no_cats %}
+    </section>
+
+{% else %}
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content" data-reveal>
+                <span class="hero-eyebrow">{% trans 'Category' %}</span>
+                <h1>{{ category.local_name }}</h1>
+                <p>{% trans 'Explore our selection of products for your best friends.' %}</p>
+                <div class="hero-actions">
+                    <a class="btn btn-ghost" href="{% url 'shop:product_list' %}">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% trans 'Back to home' %}
+                    </a>
+                </div>
+            </div>
+            <div class="hero-media" data-reveal>
+                {% if category.slug == 'perros' %}
+                    <img src="{% static 'shop/img/perros.png' %}" alt="{% trans 'Dog products' %}">
+                {% elif category.slug == 'gatos' %}
+                    <img src="{% static 'shop/img/gatos.png' %}" alt="{% trans 'Cat products' %}">
+                {% else %}
+                    <img src="{% static 'shop/img/logo.png' %}?v=20261127x" alt="Primero el Perro">
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    {% trans 'No products available in this category.' as no_category %}
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>{{ category.local_name }}</h2>
+                <span class="section-subtitle">
+                    {% blocktrans with available=products|length %}Products available: {{ available }}{% endblocktrans %}
+                </span>
+            </div>
+        </div>
+
+        {% include "shop/includes/product_grid_more.html" with products=products empty_text=no_category %}
+    </section>
+
+{% endif %}
+
+{% include "shop/includes/categories.html" %}
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}{% trans 'Holiday sale' %} — Primero el Perro{% endblock %}
+
+{% block content %}
+
+<section class="rebajas-hero">
+    <div class="rebajas-hero-inner">
+        <div class="rebajas-hero-copy" data-reveal>
+            <span class="hero-eyebrow">
+                <i class="fa-solid fa-gift" aria-hidden="true"></i> {% trans 'Holiday season' %}
+            </span>
+            <h1>{% trans 'Holiday sale' %}</h1>
+            <p>
+                {% trans 'Gifts for your best friends at special seasonal prices. Grab them before they’re gone.' %}
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#rebajas">
+                    {% trans 'Shop the sale' %} <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="rebajas-hero-icon" aria-hidden="true" data-reveal>
+            <i class="fa-solid fa-gift"></i>
+        </div>
+    </div>
+</section>
+
+{% trans 'No products on sale yet. Surprises are coming soon!' as no_sale %}
+<section class="section" id="rebajas">
+    <div class="section-head">
+        <div>
+            <h2>{% trans 'Sale products' %}</h2>
+            <span class="section-subtitle">
+                {% blocktrans with discounted=products|length %}Discounted products: {{ discounted }}{% endblocktrans %}
+            </span>
+        </div>
+    </div>
+
+    {% include "shop/includes/product_grid_more.html" with products=products empty_text=no_sale %}
+</section>
+
+{% include "shop/includes/categories.html" %}
+
+{% endblock %}

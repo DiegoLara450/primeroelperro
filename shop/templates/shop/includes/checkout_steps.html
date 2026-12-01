@@ -1,0 +1,22 @@
+{% load i18n %}
+
+<nav class="checkout-steps" aria-label="{% trans 'Checkout progress' %}">
+    <ol>
+        <li class="checkout-step is-done">
+            <span class="checkout-step-num"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="checkout-step-label">{% trans 'Cart' %}</span>
+        </li>
+        <li class="checkout-step {% if current == 2 %}is-active{% elif current > 2 %}is-done{% endif %}"
+            {% if current == 2 %}aria-current="step"{% endif %}>
+            <span class="checkout-step-num">
+                {% if current > 2 %}<i class="fa-solid fa-check" aria-hidden="true"></i>{% else %}2{% endif %}
+            </span>
+            <span class="checkout-step-label">{% trans 'Your details' %}</span>
+        </li>
+        <li class="checkout-step {% if current == 3 %}is-active{% endif %}"
+            {% if current == 3 %}aria-current="step"{% endif %}>
+            <span class="checkout-step-num">3</span>
+            <span class="checkout-step-label">{% trans 'Confirmation' %}</span>
+        </li>
+    </ol>
+</nav>

@@ -1,0 +1,107 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+{% load seo_tags %}
+
+{% block title %}{{ product.local_name }} — Primero el Perro{% endblock %}
+{% block og_title %}{{ product.local_name }} — Primero el Perro{% endblock %}
+{% block og_description %}{{ product.local_description|striptags|truncatechars:160 }}{% endblock %}
+{% block meta_description %}{{ product.local_description|striptags|truncatechars:160 }}{% endblock %}
+
+{% block content %}
+
+{{ product_schema|json_ld }}
+
+<nav class="section breadcrumb" aria-label="{% trans 'Breadcrumb' %}">
+    <a href="{% url 'shop:product_list' %}">{% trans 'Home' %}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ product.category.get_absolute_url }}">{{ product.category.local_name }}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ product.local_name }}</span>
+</nav>
+
+<section class="product-detail">
+    <div class="detail-media" data-reveal>
+        <div class="gallery-main" data-gallery-main>
+            {% if product.photo_url %}
+                <img src="{{ product.photo_url }}" alt="{{ product.local_name }}" data-gallery-current>
+            {% else %}
+                <span class="producto-imagen-vacia" aria-hidden="true">
+                    <i class="fa-solid fa-paw"></i>
+                </span>
+            {% endif %}
+        </div>
+
+        {% if product.images.all %}
+            <div class="gallery-thumbs" data-gallery-thumbs aria-label="{% trans 'Product photos' %}">
+                {% if product.photo_url %}
+                    <button type="button" class="gallery-thumb is-active" data-src="{{ product.photo_url }}" data-alt="{{ product.local_name }}" aria-label="{% trans 'View main photo' %}">
+                        <img src="{{ product.photo_url }}" alt="" loading="lazy">
+                    </button>
+                {% endif %}
+                {% for photo in product.images.all %}
+                    <button type="button" class="gallery-thumb" data-src="{{ photo.image.url }}" data-alt="{{ product.local_name }}" aria-label="{% blocktrans with number=forloop.counter|add:1 %}View photo {{ number }}{% endblocktrans %}">
+                        <img src="{{ photo.image.url }}" alt="" loading="lazy">
+                    </button>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="detail-info" data-reveal>
+        <span class="detail-badge {% if product.on_sale %}detail-badge--sale{% endif %}">
+            {% if product.on_sale %}
+                {% trans 'Holiday sale' %} · -{{ product.discount_percent }}%
+            {% else %}
+                {{ product.category.local_name }}
+            {% endif %}
+        </span>
+        <h1>{{ product.local_name }}</h1>
+        {% if product.on_sale %}
+            <span class="detail-price-old">{{ product.price|money:currency }}</span>
+        {% endif %}
+        <p class="detail-price">{{ product.effective_price|money:currency }}</p>
+        <div class="detail-description">{{ product.local_description|linebreaks }}</div>
+
+        <form method="post" action="{% url 'shop:cart_add' product.id %}" class="detail-form">
+            {% csrf_token %}
+            <label class="qty-field" for="cantidad">
+                {% trans 'Quantity' %}
+                <input id="cantidad" type="number" name="qty" value="1" min="1" max="99" required>
+            </label>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> {% trans 'Add to cart' %}
+            </button>
+        </form>
+
+        <div class="detail-actions">
+            <a class="btn btn-outline" href="{{ product.category.get_absolute_url }}">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% trans 'View category' %}
+            </a>
+            <a class="btn btn-outline" href="{% url 'shop:cart_detail' %}">
+                {% trans 'Go to cart' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% if related %}
+    <section class="section section--compact">
+        <div class="section-head">
+            <div>
+                <h2>{% trans 'You may also like' %}</h2>
+                <span class="section-subtitle">
+                    {% blocktrans with name=product.category.local_name %}More from {{ name }}{% endblocktrans %}
+                </span>
+            </div>
+        </div>
+        <div class="product-grid">
+            {% for item in related %}
+                {% include "shop/includes/product_card.html" with product=item %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+{% endblock %}

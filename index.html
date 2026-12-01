@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/icono.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bevan&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <title>Primero el Perro</title>
+</head>
+
+<body>
+    <a href="#" class="cart-icon" id="cart-btn" aria-label="Carrito de compras">
+        <i class="fa-solid fa-cart-shopping"></i>
+    </a>
+    <!-- HERO -->
+    <main>
+        <section class="hero">
+            <main-txt>
+                <img 
+                    src="img/logo.png" 
+                    alt="logotipo_primero_el_perro" 
+                    class="logo" 
+                    width="100%">
+                <h1>
+                    Everything for the one who
+                    is always <br>
+                    by your side
+                </h1>
+                <button class="main-btn">View Collection</button>
+            </main-txt>
+
+            <main-img>
+                <img src="img/img_principal.png" alt="Imagen de mascotas">
+            </main-img>
+
+        </section>
+
+        <hr>
+
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <li>
+                <a href="index.html">Highlights</a>
+            </li>
+            <li>
+                <a href="perros.html">Dogs</a>
+            </li>
+
+            <li>
+                <a href="gatos.html">Cats</a>
+            </li>
+
+            <li>
+                <div class="search-bar"> <input type="text" placeholder="Buscar productos..." >
+                    <span>⌕</span>
+                </div>
+            </li>
+        </nav>
+    </main>
+
+
+    <!--PRODUCTOS DESTACADOS-->
+
+    <section class="productos">
+        <div class="productos-header">
+            <h2>Featured Products</h2>
+            <a href="productos.html" class="ver-mas">View More →</a>
+        </div>
+        <div id="contenedor-productos"> </div>
+    </section>
+
+    <!--PRODUCTOS PERROS-->
+
+    <section class="productos">
+        <div class="productos-header">
+            <h3>Dogs</h3>
+            <a href="perros.html" class="ver-mas">View More →</a>
+        </div>
+
+        <div id="contenedor-productos-perros">
+        </div>
+    </section>
+
+    <!-- =========================
+         PRODUCTOS GATOS
+    ========================== -->
+
+    <section class="productos">
+        <div class="productos-header">
+            <h3>Cats</h3>
+            <a href="gatos.html" class="ver-mas">View More →</a>
+        </div>
+        <div id="contenedor-productos-gatos">
+        </div>
+    </section>
+
+ <!--COMPRAR POR CATEGORÍA-->
+
+    <section class="categorias">
+        <h3>Shop by category</h3>
+        <div class="categorias-contenedor">
+
+            <!-- PERROS -->
+
+            <a href="perros.html" class="categoria-card">
+                <div class="categoria-icono perros-icono">
+                    <i class="fa-solid fa-dog"></i>
+                </div>
+
+                <div class="categoria-info">
+                    <h3>Dogs</h3>
+                    <span>view products<i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- GATOS -->
+
+            <a href="gatos.html" class="categoria-card">
+                <div class="categoria-icono gatos-icono">
+                    <i class="fa-solid fa-cat"></i>
+                </div>
+
+                <div class="categoria-info">
+                    <h3>Cats</h3>
+                    <span>view products<i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- ACCESORIOS -->
+
+            <a href="productos.html" class="categoria-card">
+                <div class="categoria-icono accesorios-icono">
+                    <i class="fa-solid fa-bone"></i>
+                </div>
+
+                <div class="categoria-info">
+                    <h3>Accessories</h3>
+                    <span>view products<i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <img src="img/logo.png" alt="logotipo_primero_el_perro" width="25%">
+        <p>©2026 Primero el Perro. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

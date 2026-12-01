@@ -1,0 +1,18 @@
+{% load i18n %}{% load currency %}{% trans 'Hello' %} {{ order.first_name }},
+
+{% blocktrans with order_id=order.id|stringformat:"05d" status=order.get_status_display %}The status of your order #{{ order_id }} is now: {{ status }}.{% endblocktrans %}
+{% if order.status == 'CONFIRMED' %}{% trans 'Your payment has been confirmed. Thank you!' %}
+{% elif order.status == 'SHIPPED' %}{% trans 'Your order has been shipped.' %}
+{% elif order.status == 'CANCELLED' %}{% trans 'Your order was cancelled. If you have any questions, just reply to this email.' %}
+{% endif %}
+{% trans 'Order total' %}: {{ order.total|money:order.currency }}
+{% if supplier_order.tracking_number %}{% trans 'Tracking number' %}: {{ supplier_order.tracking_number }}
+{% if supplier_order.logistic_name %}{% trans 'Carrier' %}: {{ supplier_order.logistic_name }}
+{% endif %}{% if supplier_order.tracking_status %}{% trans 'Tracking status' %}: {{ supplier_order.tracking_status }}
+{% endif %}{% if supplier_order.tracking_url %}{% trans 'Track your package' %}: {{ supplier_order.tracking_url }}
+{% endif %}{% endif %}{% if order.points_earned %}{% blocktrans with points=order.points_earned %}You earned {{ points }} points with this order.{% endblocktrans %}
+{% endif %}
+{% trans 'View your order' %}
+{{ order_url }}
+
+— {% trans 'Primero el Perro' %}

@@ -1,0 +1,151 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}{% trans 'Checkout' %} — Primero el Perro{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>{% trans 'Checkout' %}</h2>
+            <span class="section-subtitle">{% trans 'Just your shipping details left' %}</span>
+        </div>
+        <a class="ver-mas" href="{% url 'shop:cart_detail' %}">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% trans 'Back to cart' %}
+        </a>
+    </div>
+
+    {% include "shop/includes/checkout_steps.html" with current=2 %}
+
+    <div class="checkout-layout">
+        <div class="checkout-form-column">
+            <form method="post" class="checkout-form" data-reveal
+                  data-stripe-enabled="{{ stripe_enabled|yesno:'true,false' }}"
+                  data-publishable-key="{{ stripe_publishable_key }}"
+                  data-error-start="{% trans 'Could not start the payment. Please try again.' %}"
+                  data-error-verify="{% trans 'Payment could not be verified.' %}"
+                  data-error-incomplete="{% trans 'Payment not completed yet.' %}">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <ul class="errorlist">
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+
+                <fieldset class="form-section">
+                    <legend>{% trans 'Contact' %}</legend>
+                    <div class="form-section-grid">
+                        {% include "shop/includes/form_field.html" with field=form.email %}
+                        {% include "shop/includes/form_field.html" with field=form.phone %}
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>{% trans 'Delivery address' %}</legend>
+                    <div class="form-section-grid">
+                        {% include "shop/includes/form_field.html" with field=form.first_name %}
+                        {% include "shop/includes/form_field.html" with field=form.last_name %}
+                        {% include "shop/includes/form_field.html" with field=form.address %}
+                        {% include "shop/includes/form_field.html" with field=form.address2 %}
+                        {% include "shop/includes/form_field.html" with field=form.city %}
+                        {% include "shop/includes/form_field.html" with field=form.state %}
+                        {% include "shop/includes/form_field.html" with field=form.postal_code %}
+                        {% include "shop/includes/form_field.html" with field=form.country %}
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>{% trans 'Notes' %}</legend>
+                    {% include "shop/includes/form_field.html" with field=form.notes %}
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary btn-block checkout-submit">
+                    {% if stripe_enabled %}
+                        {% trans 'Continue to payment' %}
+                    {% else %}
+                        {% trans 'Place order' %}
+                    {% endif %}
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+
+                {% if stripe_enabled %}
+                    <button type="submit" name="manual" value="1"
+                            class="btn btn-outline btn-block checkout-manual">
+                        {% trans 'Confirm manually instead' %}
+                    </button>
+                {% endif %}
+
+                <p class="cart-note">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    {% if stripe_enabled %}
+                        {% trans 'Card details go directly to Stripe. We never see them.' %}
+                    {% else %}
+                        {% trans 'Placing the order creates it. Payment is confirmed later by email.' %}
+                    {% endif %}
+                </p>
+            </form>
+
+            <div class="payment-block" id="payment-block" hidden>
+                <h3>{% trans 'Secure payment' %}</h3>
+                <div id="payment-element"></div>
+                <button type="button" class="btn btn-primary btn-block" id="pay-button"
+                        data-processing-text="{% trans 'Processing payment…' %}">
+                    <span id="pay-button-label">{% trans 'Pay now' %}</span>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </button>
+                <p class="payment-message" id="payment-message" role="alert"></p>
+            </div>
+        </div>
+
+        <aside class="cart-summary checkout-summary" aria-label="{% trans 'Order summary' %}" data-reveal>
+            <h3>{% trans 'Your order' %}</h3>
+
+            <ul class="checkout-items">
+                {% for item in cart.lines %}
+                    <li>
+                        <span>{{ item.qty }} × {{ item.local_name }}</span>
+                        <strong>{{ item.line_total|money:currency }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="cart-summary-row">
+                <span>{% trans 'Items' %}</span>
+                <span>{{ cart.count }}</span>
+            </div>
+            {% if offer.coupon %}
+                <div class="cart-summary-row cart-summary-discount">
+                    <span>{% trans 'Coupon' %} {{ offer.coupon.code }}</span>
+                    <span>-{{ offer.coupon_discount|money:currency }}</span>
+                </div>
+            {% endif %}
+            {% if offer.points_used %}
+                <div class="cart-summary-row cart-summary-discount">
+                    <span>{% trans 'Points' %} ({{ offer.points_used }})</span>
+                    <span>-{{ offer.points_discount|money:currency }}</span>
+                </div>
+            {% endif %}
+            <div class="cart-summary-row cart-summary-total">
+                <span>{% trans 'Total' %}</span>
+                <strong>{{ offer.total|money:currency }}</strong>
+            </div>
+            <p class="cart-summary-foot">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                {% trans 'Your details are used only to prepare and ship your order.' %}
+            </p>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    {% if stripe_enabled %}
+        <script src="https://js.stripe.com/v3/"></script>
+        <script src="{% static 'shop/js/stripe_checkout.js' %}?v=20261127f" defer></script>
+    {% endif %}
+{% endblock %}

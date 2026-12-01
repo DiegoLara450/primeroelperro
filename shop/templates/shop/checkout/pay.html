@@ -1,0 +1,90 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+{% block title %}{% trans 'Complete your payment' %} — Primero el Perro{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <h2>{% trans 'Complete your payment' %}</h2>
+            <span class="section-subtitle">
+                {% blocktrans with id=order.pk|stringformat:"05d" %}Order #{{ id }}{% endblocktrans %}
+            </span>
+        </div>
+        <a class="ver-mas" href="{{ order.get_absolute_url }}">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {% trans 'Back to order' %}
+        </a>
+    </div>
+
+    <div class="checkout-layout">
+        <div class="checkout-form-column">
+            <form method="post" action="{% url 'shop:pay_order' order.token %}"
+                  class="checkout-form" data-reveal
+                  data-stripe-enabled="{{ stripe_enabled|yesno:'true,false' }}"
+                  data-publishable-key="{{ stripe_publishable_key }}"
+                  data-error-start="{% trans 'Could not start the payment. Please try again.' %}"
+                  data-error-verify="{% trans 'Payment could not be verified.' %}"
+                  data-error-incomplete="{% trans 'Payment not completed yet.' %}">
+                {% csrf_token %}
+
+                <div class="form-section">
+                    <p class="cart-note">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        {% trans 'Card details go directly to Stripe. We never see them.' %}
+                    </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block checkout-submit">
+                    {% trans 'Continue to payment' %}
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="payment-block" id="payment-block" hidden>
+                <h3>{% trans 'Secure payment' %}</h3>
+                <div id="payment-element"></div>
+                <button type="button" class="btn btn-primary btn-block" id="pay-button"
+                        data-processing-text="{% trans 'Processing payment…' %}">
+                    <span id="pay-button-label">{% trans 'Pay now' %}</span>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </button>
+                <p class="payment-message" id="payment-message" role="alert"></p>
+            </div>
+        </div>
+
+        <aside class="cart-summary checkout-summary" aria-label="{% trans 'Order summary' %}">
+            <h3>{% trans 'Your order' %}</h3>
+            <ul class="checkout-items">
+                {% for item in order.items.all %}
+                    <li>
+                        <span>{{ item.qty }} × {{ item.local_name }}</span>
+                        <strong>{{ item.line_total|money:order.currency }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="cart-summary-row">
+                <span>{% trans 'Items' %}</span>
+                <span>{{ order.item_count }}</span>
+            </div>
+            <div class="cart-summary-row cart-summary-total">
+                <span>{% trans 'Total' %}</span>
+                <strong>{{ order.total|money:order.currency }}</strong>
+            </div>
+            <p class="cart-summary-foot">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                {% trans 'Your details are used only to prepare and ship your order.' %}
+            </p>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="{% static 'shop/js/stripe_checkout.js' %}?v=20261127f" defer></script>
+{% endblock %}

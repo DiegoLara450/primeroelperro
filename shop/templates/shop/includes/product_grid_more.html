@@ -1,0 +1,24 @@
+{% load i18n %}
+
+{% trans 'No products available.' as default_empty %}
+
+<div class="product-grid">
+    {% for product in products|slice:":4" %}
+        {% include "shop/includes/product_card.html" with product=product %}
+    {% empty %}
+        <p class="empty-state">{{ empty_text|default:default_empty }}</p>
+    {% endfor %}
+</div>
+
+{% if products|length > 4 %}
+    <details class="more-products">
+        <summary class="more-products-toggle">
+            {% trans 'See more products' %} <span class="more-products-arrow" aria-hidden="true">↓</span>
+        </summary>
+        <div class="product-grid">
+            {% for product in products|slice:"4:" %}
+                {% include "shop/includes/product_card.html" with product=product %}
+            {% endfor %}
+        </div>
+    </details>
+{% endif %}

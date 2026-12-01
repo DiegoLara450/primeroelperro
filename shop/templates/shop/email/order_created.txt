@@ -1,0 +1,21 @@
+{% load i18n %}{% load currency %}{% trans 'Hello' %} {{ order.first_name }},
+
+{% blocktrans with order_id=order.id|stringformat:"05d" %}Thank you for your order #{{ order_id }} at Primero el Perro.{% endblocktrans %}
+{% trans 'We received it and will email you as soon as your payment is confirmed.' %}
+
+{% trans 'Your items' %}
+{% for item in order.items.all %}- {{ item.qty }} x {{ item.local_name }} — {{ item.line_total|money:order.currency }}
+{% endfor %}{% if order.coupon_code %}{% trans 'Coupon' %}: {{ order.coupon_code }}
+{% endif %}{% if order.points_redeemed %}{% trans 'Points used' %}: {{ order.points_redeemed }}
+{% endif %}{% if order.discount %}{% trans 'Discount' %}: -{{ order.discount|money:order.currency }}
+{% endif %}{% trans 'Total' %}: {{ order.total|money:order.currency }}
+
+{% if pay_url %}{% trans 'Complete your payment' %}
+{{ pay_url }}
+
+{% endif %}{% trans 'View your order' %}
+{{ order_url }}
+
+{% trans 'Questions? Just reply to this email.' %}
+
+— {% trans 'Primero el Perro' %}

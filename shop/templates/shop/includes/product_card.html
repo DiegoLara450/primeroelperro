@@ -1,0 +1,43 @@
+{% load static %}
+{% load i18n %}
+{% load currency %}
+
+<article class="producto-card" data-reveal>
+    <a class="producto-imagen" href="{{ product.get_absolute_url }}">
+        {% if product.photo_url %}
+            <img src="{{ product.photo_url }}" alt="{{ product.local_name }}" loading="lazy">
+        {% else %}
+            <span class="producto-imagen-vacia" aria-hidden="true">
+                <i class="fa-solid fa-paw"></i>
+            </span>
+        {% endif %}
+        {% if product.on_sale %}
+            <span class="producto-badge producto-badge--sale">
+                -{{ product.discount_percent }}% · {% trans 'Christmas' %}
+            </span>
+        {% elif product.category %}
+            <span class="producto-badge">{{ product.category.local_name }}</span>
+        {% endif %}
+    </a>
+
+    <div class="producto-body">
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.local_name }}</a></h3>
+        {% if product.on_sale %}
+            <span class="producto-precio-old">{{ product.price|money:currency }}</span>
+        {% endif %}
+        <span class="producto-precio">
+            {{ product.effective_price|money:currency }}
+        </span>
+
+        <form method="post" action="{% url 'shop:cart_add' product.id %}"
+              class="producto-form" data-quick-add>
+            {% csrf_token %}
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn btn-primary btn-add"
+                    data-quick-add-btn data-added-text="{% trans 'Added' %}">
+                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+                {% trans 'Add' %}<span class="btn-add-extra"> {% trans 'to cart' %}</span>
+            </button>
+        </form>
+    </div>
+</article>

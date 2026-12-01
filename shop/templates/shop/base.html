@@ -1,0 +1,179 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#093b45">
+    <meta name="description" content="{% block meta_description %}{% trans 'Primero el Perro — accessories and toys to spoil your dog and your cat. Prices shown in your local currency.' %}{% endblock %}">
+
+    <title>{% block title %}Primero el Perro{% endblock %}</title>
+
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Primero el Perro">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}Primero el Perro{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% trans 'Accessories and toys to spoil your dog and your cat.' %}{% endblock %}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'shop/img/logo.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" type="image/png" href="{% static 'shop/img/icono.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bevan&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'shop/css/styles.css' %}?v=20261127ac">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">{% trans 'Skip to content' %}</a>
+
+    <div class="welcome-toast" id="welcome-toast" role="status" aria-live="polite">
+        <span class="welcome-toast-icon" aria-hidden="true">
+            <i class="fa-solid fa-globe"></i>
+        </span>
+        <p>
+            {% if visitor_country_code %}
+                {% trans "Welcome! We detected you're browsing from" %}
+                <strong>{{ visitor_country|default:visitor_country_code }}</strong>.
+                {% blocktrans with currency=currency %}Prices are shown in {{ currency }}.{% endblocktrans %}
+            {% else %}
+                {% blocktrans with currency=currency %}Welcome to Primero el Perro! Prices are shown in {{ currency }}.{% endblocktrans %}
+            {% endif %}
+            <span class="welcome-toast-meta">
+                {% blocktrans with currency=currency %}Prices in {{ currency }}{% endblocktrans %}
+                ·
+                {% if language == 'es' %}{% trans 'Spanish' %}{% else %}{% trans 'English' %}{% endif %}
+            </span>
+        </p>
+        <button type="button" class="welcome-toast-close" aria-label="{% trans 'Dismiss welcome message' %}">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{% url 'shop:product_list' %}" class="brand" aria-label="{% trans 'Primero el Perro — home' %}">
+                <img src="{% static 'shop/img/logo.png' %}?v=20261127x" alt="Primero el Perro">
+            </a>
+
+            <nav class="primary-nav" aria-label="{% trans 'Main navigation' %}">
+                <ul>
+                    <li>
+                        <a href="{% url 'shop:product_list' %}"
+                           {% if request.path == '/' %}class="is-active" aria-current="page"{% endif %}>
+                            {% trans 'Home' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'shop:product_list_by_category' 'perros' %}"
+                           {% if request.path == '/perros/' %}class="is-active" aria-current="page"{% endif %}>
+                            {% trans 'Dogs' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'shop:product_list_by_category' 'gatos' %}"
+                           {% if request.path == '/gatos/' %}class="is-active" aria-current="page"{% endif %}>
+                            {% trans 'Cats' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'shop:sale_list' %}"
+                           class="nav-sale {% if request.path == '/rebajas/' %}is-active{% endif %}"
+                           {% if request.path == '/rebajas/' %}aria-current="page"{% endif %}>
+                            <i class="fa-solid fa-gift" aria-hidden="true"></i> {% trans 'Sale' %}
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <form class="search-bar" method="get" action="{% url 'shop:product_list' %}" role="search">
+                    <input type="search"
+                           name="q"
+                           value="{{ query|default:'' }}"
+                           placeholder="{% trans 'Search products...' %}"
+                           aria-label="{% trans 'Search products...' %}">
+                    <button class="search-btn" type="submit" aria-label="{% trans 'Search' %}">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <div class="currency-switch" role="group" aria-label="{% trans 'Currency' %}">
+                    <a href="?currency=USD&amp;language={{ language }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}{% if request.GET.country %}&amp;country={{ request.GET.country }}{% endif %}"
+                       class="{% if currency == 'USD' %}is-active{% endif %}"
+                       {% if currency == 'USD' %}aria-current="true"{% endif %}>USD</a>
+                    <a href="?currency=MXN&amp;language={{ language }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}{% if request.GET.country %}&amp;country={{ request.GET.country }}{% endif %}"
+                       class="{% if currency == 'MXN' %}is-active{% endif %}"
+                       {% if currency == 'MXN' %}aria-current="true"{% endif %}>MXN</a>
+                </div>
+
+                <div class="language-switch" role="group" aria-label="{% trans 'Language' %}">
+                    <a href="?language=en&amp;currency={{ currency }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}{% if request.GET.country %}&amp;country={{ request.GET.country }}{% endif %}"
+                       class="{% if language == 'en' %}is-active{% endif %}"
+                       {% if language == 'en' %}aria-current="true"{% endif %}>EN</a>
+                    <a href="?language=es&amp;currency={{ currency }}{% if request.GET.q %}&amp;q={{ request.GET.q|urlencode }}{% endif %}{% if request.GET.country %}&amp;country={{ request.GET.country }}{% endif %}"
+                       class="{% if language == 'es' %}is-active{% endif %}"
+                       {% if language == 'es' %}aria-current="true"{% endif %}>ES</a>
+                </div>
+
+                <a href="{% url 'shop:cart_detail' %}" class="cart-icon" aria-label="{% trans 'Cart' %}, {{ cart_count }}">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    <span class="cart-count" aria-hidden="true">{{ cart_count }}</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        {% if messages %}
+            <div class="messages" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid" data-reveal>
+            <div class="footer-brand">
+                <img src="{% static 'shop/img/logo.png' %}?v=20261127x" alt="Primero el Perro">
+                <p>{% trans 'Accessories, toys and everything you need to make your best friend happy.' %}</p>
+            </div>
+
+            <div>
+                <h2 class="footer-title">{% trans 'Explore' %}</h2>
+                <nav class="footer-links" aria-label="{% trans 'Footer links' %}">
+                    <a href="{% url 'shop:product_list' %}">{% trans 'Home' %}</a>
+                    <a href="{% url 'shop:product_list_by_category' 'perros' %}">{% trans 'Dog products' %}</a>
+                    <a href="{% url 'shop:product_list_by_category' 'gatos' %}">{% trans 'Cat products' %}</a>
+                    <a href="{% url 'shop:sale_list' %}">{% trans 'Holiday sale' %}</a>
+                </nav>
+            </div>
+
+            <div>
+                <h2 class="footer-title">{% trans 'Categories' %}</h2>
+                <nav class="footer-links" aria-label="{% trans 'Footer categories' %}">
+                    <a href="{% url 'shop:product_list_by_category' 'destacados' %}">{% trans 'Featured' %}</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="footer-bottom" data-reveal>
+            <span>{% trans '© 2026 Primero el Perro. All rights reserved.' %}</span>
+            <span>{% trans 'Made with love for your pets' %}</span>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+    <script src="{% static 'shop/js/animations.js' %}?v=20261127e" defer></script>
+</body>
+</html>
