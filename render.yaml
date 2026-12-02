@@ -14,8 +14,7 @@ services:
     plan: free
     region: oregon
     buildCommand: ./build.sh
-    preDeployCommand: python manage.py migrate --noinput
-    startCommand: gunicorn primeroelperro.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2}
+    startCommand: python manage.py migrate --noinput && gunicorn primeroelperro.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2}
     initialDeployHook: ./seed_catalog.sh
     healthCheckPath: /
     envVars:
